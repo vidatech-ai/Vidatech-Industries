@@ -100,18 +100,11 @@ export function Hero() {
   return (
     <div className="bg-[#020C22] text-white">
       {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden border-b border-[#00d9ff]/20">
-        {/* Background Radial & Circuit Gradients */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_45%,rgba(8,123,255,0.28)_0%,rgba(3,23,53,0.75)_45%,#020C22_85%)] pointer-events-none" />
-        <div
-          className="absolute inset-0 opacity-20 pointer-events-none"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 20% 30%, rgba(0,217,255,0.15) 0%, transparent 45%), radial-gradient(circle at 80% 70%, rgba(0,230,160,0.15) 0%, transparent 45%)",
-          }}
-        />
-
-        <div className="relative max-w-[1440px] mx-auto px-6 sm:px-12 py-12 lg:py-16 grid lg:grid-cols-12 gap-8 items-center">
+      <section className="relative overflow-hidden border-b border-[#00d9ff]/20 hero-bg-container min-h-[600px] flex items-center">
+        {/* Dark overlay for readability */}
+        <div className="absolute inset-0 bg-[#020C22]/80" />
+        
+        <div className="relative max-w-[1536px] mx-auto px-6 sm:px-12 py-16 grid lg:grid-cols-12 gap-8 items-center">
           {/* Left Hero Copy */}
           <div className="lg:col-span-6 z-10">
             <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight mb-1">

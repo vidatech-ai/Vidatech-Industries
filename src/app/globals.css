@@ -6,6 +6,14 @@
 @import "@fontsource/jetbrains-mono/400.css";
 @import "@fontsource/jetbrains-mono/600.css";
 
+/* Hero Section Background Image Replacement */
+.hero-bg-container {
+  background-image: url('/hero-bg.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
 :root {
   --bg-primary: #02050e;
   --bg-panel: rgba(8, 15, 30, 0.7);
