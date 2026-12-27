@@ -21,6 +21,9 @@ export default function Home() {
 </nav>
 
 <header className="hero" id="top">
+  <div className="absolute inset-0 z-0">
+    <div className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105 filter brightness-75 contrast-125" style={{ backgroundImage: "url('/nexus-bg.png')" }} />
+  </div>
   <div className="hero-content">
     <div className="badge"><i></i> Vidatech Global Network Nexus &bull; Active</div>
 
