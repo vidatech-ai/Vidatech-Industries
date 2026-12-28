@@ -35,10 +35,9 @@ export function VaultLogin({ onLogin }: VaultLoginProps) {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#030712] px-6 sm:px-8">
-      <div className="w-full max-w-md p-8 sm:p-12 rounded-3xl bg-[#0b132b] border border-cyan-500/20 shadow-2xl backdrop-blur-xl relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,191,255,0.06)_0%,transparent_70%)] pointer-events-none" />
-        <div className="relative z-10 flex items-center justify-center mb-6">
-          <div className="w-14 h-14 rounded-full bg-[#00BFFF]/15 flex items-center justify-center text-[#00BFFF] shadow-[0_0_30px_rgba(0,191,255,0.2)]">
+      <div className="w-full max-w-md p-8 sm:p-12 rounded-3xl bg-[#0b132b] border border-cyan-500/30 shadow-2xl">
+        <div className="flex items-center justify-center mb-8">
+          <div className="w-14 h-14 rounded-full bg-[#00BFFF]/15 flex items-center justify-center text-[#00BFFF] shadow-[0_0_20px_rgba(0,191,255,0.3)]">
             <svg className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
               <rect x="3" y="11" width="18" height="11" rx="2" />
               <path d="M7 11V7a5 5 0 0 1 10 0v4" />
@@ -53,7 +52,7 @@ export function VaultLogin({ onLogin }: VaultLoginProps) {
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div className="flex flex-col gap-2">
-            <label className="text-sm text-slate-400 font-medium">Vault PIN</label>
+            <label className="text-sm text-slate-300 font-medium">Vault PIN</label>
             <input
               type="password"
               inputMode="numeric"
@@ -69,14 +68,14 @@ export function VaultLogin({ onLogin }: VaultLoginProps) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-gradient-to-r from-[#00BFFF] to-[#0088ff] text-[#030712] font-bold shadow-[0_0_25px_rgba(0,191,255,0.4)] hover:scale-[1.02] disabled:opacity-50 transition-all duration-300"
+            className="w-full inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-[#00BFFF] to-[#0088ff] text-[#030712] font-bold hover:bg-[#38BDF8] disabled:opacity-50 shadow-[0_0_25px_rgba(0,191,255,0.4)] transition-colors duration-300"
           >
             {loading ? "Checking…" : "Unlock Vault"}
           </button>
         </form>
 
         {error && (
-          <div className="mt-4 p-4 rounded-xl bg-red-900/15 border border-red-500/30 text-red-400 text-sm font-medium">
+          <div className="mt-5 p-4 rounded-xl bg-red-900/30 border border-red-500/40 text-red-400 text-sm font-medium shadow-lg">
             {error}
           </div>
         )}

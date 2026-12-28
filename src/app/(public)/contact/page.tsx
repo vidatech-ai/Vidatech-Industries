@@ -58,12 +58,13 @@ export default function ContactPage() {
         {/* Contact methods */}
         <div className="space-y-8">
           {CONTACT_METHODS.map((method) => (
-            <div key={method.label} className="p-8 rounded-2xl bg-[#0b132b] border border-cyan-500/20 hover:border-cyan-400/60 shadow-xl transition-all duration-300 group flex flex-col justify-between">
+            <div
+              key={method.label}
+              className="p-8 rounded-2xl bg-[#0b132b] border border-cyan-500/20 hover:border-cyan-400/60 shadow-xl transition-all duration-300 group flex flex-col justify-between"
+            >
               <div>
-                <h3 className="text-xl font-bold mb-4 flex items-center gap-3 text-white">
-                  <span className="w-8 h-8 rounded-xl bg-cyan-500/15 flex items-center justify-center text-[#00BFFF] text-base flex-shrink-0">
-                    {method.icon}
-                  </span>
+                <h3 className="text-xl font-bold mb-3 flex items-center gap-3 text-white group-hover:text-[#38BDF8] transition-colors">
+                  <span className="text-lg flex-shrink-0">{method.icon}</span>
                   {method.label}
                 </h3>
                 {method.href ? (
@@ -71,26 +72,26 @@ export default function ContactPage() {
                     href={method.href}
                     target={method.external ? "_blank" : undefined}
                     rel="noopener noreferrer"
-                    className="text-[#00BFFF] font-bold hover:text-[#38BDF8] hover:underline transition-colors block mb-2 text-lg"
+                    className="text-2xl font-bold text-[#00BFFF] hover:text-[#38BDF8] hover:underline transition-colors block mb-2 break-all"
                   >
                     {method.value}
                   </a>
                 ) : (
                   <p className="text-2xl font-bold text-white">{method.value}</p>
                 )}
-                <p className="text-slate-300 text-sm mt-2">{method.sub}</p>
+                <p className="text-slate-300 text-sm">{method.sub}</p>
               </div>
             </div>
           ))}
         </div>
 
         {/* Contact form */}
-        <div className="p-8 sm:p-12 rounded-2xl bg-[#0b132b] border border-cyan-500/20 shadow-xl backdrop-blur-sm">
+        <div className="p-10 rounded-2xl bg-[#0b132b] border border-cyan-500/20 shadow-xl backdrop-blur-sm">
           <h3 className="text-xl font-bold mb-6 text-white">Send us a message</h3>
           <form onSubmit={(e) => e.preventDefault()} className="space-y-6">
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid sm:grid-cols-2 gap-6">
               <div>
-                <label className="block text-sm text-slate-400 mb-2 font-medium">Name</label>
+                <label className="block text-sm text-slate-300 mb-2 font-medium">Name</label>
                 <input
                   type="text"
                   placeholder="Your full name"
@@ -98,7 +99,7 @@ export default function ContactPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm text-slate-400 mb-2 font-medium">Email</label>
+                <label className="block text-sm text-slate-300 mb-2 font-medium">Email</label>
                 <input
                   type="email"
                   placeholder="you@example.com"
@@ -107,7 +108,7 @@ export default function ContactPage() {
               </div>
             </div>
             <div>
-              <label className="block text-sm text-slate-400 mb-2 font-medium">Service needed</label>
+              <label className="block text-sm text-slate-300 mb-2 font-medium">Service needed</label>
               <select className="w-full bg-[#020B1D] border border-slate-700 rounded-xl px-5 py-4 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#00BFFF] focus:border-transparent transition-all">
                 <option>Online Government Service (KRA, eCitizen, HELB, etc.)</option>
                 <option>Custom Software / Programming</option>
@@ -119,7 +120,7 @@ export default function ContactPage() {
               </select>
             </div>
             <div>
-              <label className="block text-sm text-slate-400 mb-2 font-medium">Message</label>
+              <label className="block text-sm text-slate-300 mb-2 font-medium">Message</label>
               <textarea
                 placeholder="Tell us what you need help with..."
                 rows={5}
@@ -128,7 +129,7 @@ export default function ContactPage() {
             </div>
             <button
               type="submit"
-              className="w-full px-8 py-4 rounded-xl bg-gradient-to-r from-[#00BFFF] to-[#0088ff] text-[#030712] font-bold shadow-[0_0_25px_rgba(0,191,255,0.4)] hover:scale-[1.02] transition-all duration-300"
+              className="w-full px-8 py-4 rounded-xl bg-gradient-to-r from-[#00BFFF] to-[#0088ff] text-[#030712] font-bold hover:bg-[#38BDF8] transition-colors shadow-[0_0_20px_rgba(0,191,255,0.3)]"
             >
               Send Message
             </button>

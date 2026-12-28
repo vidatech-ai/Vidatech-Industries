@@ -28,19 +28,19 @@ export function FolderNav({ folders, onCreate, onRemove, onSelect }: FolderNavPr
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2 sm:gap-3">
       <button
         onClick={() => onSelect(null)}
-        className="px-4 py-2 rounded-xl bg-[#0b132b] border border-cyan-500/20 text-sm text-slate-300 hover:text-white hover:border-[#00BFFF] transition-all"
+        className="px-4 py-2 rounded-xl bg-[#0b132b] border border-cyan-500/30 text-sm text-slate-300 hover:text-white hover:border-cyan-400 transition-colors"
       >
         🏠 All Files
       </button>
 
       {folders.map((folder) => (
-        <div key={folder._id} className="flex items-center gap-1">
+        <div key={folder._id} className="flex items-center gap-1 sm:gap-2">
           <button
             onClick={() => onSelect(folder._id)}
-            className="px-4 py-2 rounded-xl bg-[#0b132b] border border-[#00BFFF]/30 text-sm text-[#00BFFF] hover:bg-[#00BFFF]/10 hover:border-[#00BFFF]/60 transition-all"
+            className="px-4 py-2 rounded-xl bg-[#0b132b] border border-cyan-400/50 text-sm text-[#00BFFF] font-medium hover:bg-[#00BFFF]/10 hover:text-[#38BDF8] transition-colors"
           >
             📁 {folder.name}
           </button>
@@ -54,18 +54,18 @@ export function FolderNav({ folders, onCreate, onRemove, onSelect }: FolderNavPr
         </div>
       ))}
 
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 sm:gap-3">
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && handleCreate()}
           placeholder="New folder name"
-          className="bg-[#020B1D] border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#00BFFF]/60"
+          className="bg-[#020B1D] border border-slate-700 rounded-xl px-4 py-3 sm:px-5 sm:py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#00BFFF]/60 focus:ring-1 focus:ring-[#00BFFF]"
         />
         <button
           onClick={handleCreate}
           disabled={loading || !name.trim()}
-          className="px-4 py-2.5 rounded-xl bg-[#00BFFF] text-[#030712] text-sm font-bold hover:bg-[#38BDF8] disabled:opacity-40 transition-colors"
+          className="px-5 py-3 rounded-xl bg-[#00BFFF] text-[#030712] text-sm sm:text-base font-bold hover:bg-[#38BDF8] disabled:opacity-40 transition-colors shadow-[0_0_20px_rgba(0,191,255,0.3)]"
         >
           {loading ? "…" : "+ Folder"}
         </button>

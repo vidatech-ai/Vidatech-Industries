@@ -101,7 +101,7 @@ export default function VaultPage() {
             <SearchBar value={searchQuery} onChange={setSearchQuery} />
             <button
               onClick={logout}
-              className="px-4 py-2 rounded-xl bg-[#0b132b] border border-cyan-500/30 text-sm text-white hover:border-[#00BFFF] hover:bg-[#00BFFF]/10 transition-colors"
+              className="px-4 py-2 rounded-lg border border-cyan-500/30 text-sm hover:bg-white/5 transition-colors"
             >
               Sign Out
             </button>
@@ -109,7 +109,7 @@ export default function VaultPage() {
         </div>
       </nav>
 
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 py-10">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-10">
         <div className="flex items-center gap-3 mb-8 text-sm text-slate-400">
           <Link href="/vault" className="hover:text-[#00BFFF] transition-colors">Vault</Link>
           {selectedFolder && (
@@ -129,17 +129,17 @@ export default function VaultPage() {
           />
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6 mb-10">
-          <label className="bg-[#0b132b] border border-cyan-500/30 rounded-2xl p-8 sm:p-10 flex flex-col items-center justify-center gap-4 cursor-pointer hover:bg-[#00BFFF]/05 hover:border-[#00BFFF] group transition-all duration-300">
-            <div className="text-4xl text-[#00BFFF] group-hover:scale-110 transition-transform duration-300">📤</div>
-            <p className="text-sm font-semibold text-white">
+        <div className="grid sm:grid-cols-2 gap-6 mb-10">
+          <label className="bg-[#0b132b] border border-cyan-500/30 rounded-2xl p-8 sm:p-10 flex flex-col items-center justify-center gap-3 cursor-pointer hover:border-cyan-400/60 transition-colors group">
+            <div className="text-3xl text-[#00BFFF] group-hover:scale-110 transition-transform duration-300">📤</div>
+            <p className="text-sm sm:text-base font-semibold text-white">
               {uploading ? "Uploading…" : "Upload File"}
             </p>
             <input type="file" className="hidden" onChange={handleUpload} disabled={uploading} />
           </label>
-          <div className="bg-[#0b132b] border border-cyan-500/30 rounded-2xl p-8 sm:p-10 flex flex-col items-center justify-center gap-4">
-            <div className="text-4xl text-[#A855F7]">📁</div>
-            <p className="text-sm text-slate-300">
+          <div className="bg-[#0b132b] border border-cyan-500/30 rounded-2xl p-8 sm:p-10 flex flex-col items-center justify-center gap-3">
+            <div className="text-3xl text-[#A855F7]">📁</div>
+            <p className="text-sm text-slate-400">
               {files.length} file{files.length === 1 ? "" : "s"} in this folder
             </p>
           </div>
@@ -156,7 +156,7 @@ export default function VaultPage() {
         )}
 
         {filteredFiles.length > 0 && (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {filteredFiles.map((file) => (
               <FileCard
                 key={file._id}
