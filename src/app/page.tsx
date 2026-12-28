@@ -11,12 +11,12 @@ export default function Home() {
       VIDA<span>TECH</span>
     </a>
     <ul className="nav-links">
-      <li><a href="#capabilities">Capabilities</a></li>
-      <li><a href="#architecture">Architecture</a></li>
-      <li><a href="#vault">Vault</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="/services">Services</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/vault">Vault</a></li>
+      <li><a href="/contact">Contact</a></li>
     </ul>
-    <a href="#vault" className="nav-cta">Enter Vault</a>
+    <a href="/vault" className="nav-cta">Enter Vault</a>
   </div>
 </nav>
 
@@ -31,8 +31,8 @@ export default function Home() {
         <div className="chevron"><span>&darr;</span></div>
       </div>
       <div className="hero-links">
-        <a href="#capabilities" className="btn btn-ghost">Explore Capabilities</a>
-        <a href="#vault" className="btn btn-solid">Enter Secure Vault</a>
+        <a href="/services" className="btn btn-ghost">Explore Capabilities</a>
+        <a href="/vault" className="btn btn-solid">Enter Secure Vault</a>
       </div>
     </div>
   </div>
@@ -147,7 +147,7 @@ export default function Home() {
   <div className="wrap">
     <h2>Ready to Secure Your Infrastructure?</h2>
     <p>The Vidatech Vault is a restricted area for approved operators only.</p>
-    <a href="#contact" className="btn btn-solid">Request Access</a>
+    <a href="/vault" className="btn btn-solid">Request Access</a>
   </div>
 </section>
 
@@ -158,11 +158,11 @@ export default function Home() {
       <small>&copy; <span id="year">{new Date().getFullYear()}</span> Vidatech Industries. Engineered for excellence.</small>
     </div>
     <div className="foot-links">
-      <a href="#top">Home</a>
-      <a href="#capabilities">Services</a>
-      <a href="#architecture">About</a>
-      <a href="#vault">Vault</a>
-      <a href="#contact">Contact</a>
+      <a href="/">Home</a>
+      <a href="/services">Services</a>
+      <a href="/about">About</a>
+      <a href="/vault">Vault</a>
+      <a href="/contact">Contact</a>
     </div>
   </div>
 </footer>

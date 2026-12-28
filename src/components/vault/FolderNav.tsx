@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import type { VaultFolder } from "@/lib/vaultStore";
 
 interface FolderNavProps {
-  folders: any[];
-  onCreate: (args: { name: string; parentId?: string }) => Promise<any>;
-  onRemove: (args: { folderId: string }) => Promise<any>;
+  folders: VaultFolder[];
+  onCreate: (args: { name: string }) => Promise<void>;
+  onRemove: (args: { folderId: string }) => Promise<void>;
   onSelect: (id: string | null) => void;
 }
 
@@ -19,7 +20,7 @@ export function FolderNav({ folders, onCreate, onRemove, onSelect }: FolderNavPr
     try {
       await onCreate({ name: name.trim() });
       setName("");
-    } catch (err) {
+    } catch {
       alert("Could not create folder");
     } finally {
       setLoading(false);
@@ -28,14 +29,29 @@ export function FolderNav({ folders, onCreate, onRemove, onSelect }: FolderNavPr
 
   return (
     <div className="flex flex-wrap items-center gap-2">
+      <button
+        onClick={() => onSelect(null)}
+        className="px-3 py-1.5 rounded-lg bg-[#0B1017] border border-[#0B1017]/60 text-sm text-[#8B96A5] hover:text-white transition-colors"
+      >
+        🏠 All Files
+      </button>
+
       {folders.map((folder) => (
-        <button
-          key={folder._id}
-          onClick={() => onSelect(folder._id)}
-          className="px-3 py-1.5 rounded-lg bg-[#0B1017] border border-[#00BFFF]/40 text-sm text-[#00BFFF] hover:bg-[#00BFFF]/10 transition-colors"
-        >
-          📁 {folder.name}
-        </button>
+        <div key={folder._id} className="flex items-center gap-1">
+          <button
+            onClick={() => onSelect(folder._id)}
+            className="px-3 py-1.5 rounded-lg bg-[#0B1017] border border-[#00BFFF]/40 text-sm text-[#00BFFF] hover:bg-[#00BFFF]/10 transition-colors"
+          >
+            📁 {folder.name}
+          </button>
+          <button
+            onClick={() => onRemove({ folderId: folder._id })}
+            className="text-xs text-red-400 hover:text-red-300 px-1"
+            title={`Delete ${folder.name}`}
+          >
+            ✕
+          </button>
+        </div>
       ))}
 
       <div className="flex items-center gap-2">
