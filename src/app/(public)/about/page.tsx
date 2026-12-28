@@ -92,14 +92,14 @@ export default function AboutPage() {
         {CAPABILITIES.map((item) => (
           <div
             key={item.title}
-            className="p-8 rounded-2xl bg-[#0b132b] border border-cyan-500/20 hover:border-cyan-400/60 shadow-xl transition-all duration-300 group flex flex-col justify-between"
+            className="p-8 rounded-2xl bg-[#101826] border-2 border-[#00BFFF]/40 hover:border-[#00BFFF]/70 shadow-xl shadow-[#00BFFF]/10 transition-all duration-300 group flex flex-col justify-between"
           >
             <div>
-              <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-6 bg-cyan-500/15 border border-cyan-400/30 text-[#00BFFF] font-bold text-xl group-hover:bg-[#00BFFF] group-hover:text-[#030712] transition-all duration-300">
+              <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-6 bg-[#00BFFF]/15 border border-[#00BFFF]/40 text-[#00BFFF] font-bold text-xl group-hover:bg-[#00BFFF] group-hover:text-[#02040a] transition-all duration-300">
                 {item.icon}
               </div>
               <h3 className="text-xl font-bold mb-3 text-white group-hover:text-[#38BDF8] transition-colors">{item.title}</h3>
-              <p className="text-slate-300 text-sm leading-relaxed">{item.desc}</p>
+              <p className="text-[#e2e8f0] text-sm leading-relaxed">{item.desc}</p>
             </div>
           </div>
         ))}
@@ -107,27 +107,27 @@ export default function AboutPage() {
 
       <SectionSpacer />
 
-      <div className="border-t border-slate-800 pt-16 mb-20">
+      <div className="border-t border-[#334155] pt-16 mb-20">
         <SectionTitle label="Our Pillars" title="What We Stand For" />
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {PILARS.map((p) => (
             <div
               key={p.title}
-              className="p-8 rounded-2xl bg-[#0b132b] border border-cyan-500/20 shadow-xl"
+              className="p-8 rounded-2xl bg-[#101826] border-2 border-[#00BFFF]/40 shadow-xl"
             >
               <h3 className="text-lg font-bold mb-3 text-white">{p.title}</h3>
-              <p className="text-slate-300 text-sm leading-relaxed">{p.desc}</p>
+              <p className="text-[#e2e8f0] text-sm leading-relaxed">{p.desc}</p>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="border-t border-slate-800 pt-16">
+      <div className="border-t border-[#334155] pt-16">
         <SectionTitle label="Contact Us" title="Get in Touch" />
         <div className="grid sm:grid-cols-3 gap-8 max-w-4xl mx-auto">
           {CONTACTS.map((c) => (
-            <div key={c.label} className="p-6 rounded-2xl bg-[#0b132b] border border-cyan-500/20 flex items-start gap-4">
-              <span className="mt-1 w-10 h-10 rounded-xl bg-cyan-500/15 flex items-center justify-center text-[#00BFFF] text-base flex-shrink-0">
+            <div key={c.label} className="p-6 rounded-2xl bg-[#101826] border-2 border-[#00BFFF]/40 flex items-start gap-4">
+              <span className="mt-1 w-10 h-10 rounded-xl bg-[#00BFFF]/15 flex items-center justify-center text-[#00BFFF] text-base flex-shrink-0">
                 {c.icon}
               </span>
               <div>

@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export function Footer() {
   return (
-    <footer className="bg-[#02050e] border-t border-cyan-500/20 py-12 text-center text-slate-400 text-sm">
+    <footer className="bg-[#02040a] border-t border-[#00BFFF]/20 py-12 text-center text-[#94a3b8] text-sm">
       <div className="max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-12">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6 mb-8">
           <div className="flex items-center gap-2">
@@ -20,7 +20,7 @@ export function Footer() {
             </Link>
           </div>
         </div>
-        <p>© {new Date().getFullYear()} VIDATECH Digital Solutions. Kakamega, Kenya. All rights reserved.</p>
+        <p className="text-[#e2e8f0]">© {new Date().getFullYear()} VIDATECH Digital Solutions. Kakamega, Kenya. All rights reserved.</p>
       </div>
     </footer>
   );

@@ -52,13 +52,13 @@ export default function ServicesPage() {
           {ONLINE_SERVICES.map((service) => (
             <div
               key={service.name}
-              className="p-6 sm:p-8 rounded-2xl bg-[#0b132b] border border-cyan-500/20 hover:border-cyan-400/60 shadow-xl transition-all duration-300 group flex flex-col justify-between"
+              className="p-6 sm:p-8 rounded-2xl bg-[#101826] border-2 border-[#00BFFF]/40 hover:border-[#00BFFF]/70 shadow-xl shadow-[#00BFFF]/10 transition-all duration-300 group flex flex-col justify-between"
             >
               <div>
                 <h3 className="text-lg font-bold text-[#38BDF8] group-hover:text-[#00BFFF] transition-colors mb-3">
                   {service.name}
                 </h3>
-                <p className="text-slate-300 text-sm leading-relaxed">{service.desc}</p>
+                <p className="text-[#e2e8f0] text-sm leading-relaxed">{service.desc}</p>
               </div>
             </div>
           ))}
@@ -76,14 +76,14 @@ export default function ServicesPage() {
           {TECH_SERVICES.map((service) => (
             <div
               key={service.title}
-              className="p-6 sm:p-8 rounded-2xl bg-[#0b132b] border border-purple-500/20 hover:border-purple-400/60 shadow-xl transition-all duration-300 group flex flex-col justify-between"
+              className="p-6 sm:p-8 rounded-2xl bg-[#101826] border-2 border-[#A855F7]/40 hover:border-[#A855F7]/70 shadow-xl shadow-[#A855F7]/10 transition-all duration-300 group flex flex-col justify-between"
             >
               <div>
-                <div className="text-3xl mb-4 p-3 rounded-xl bg-white/5 w-fit border border-white/10">{service.icon}</div>
+                <div className="text-3xl mb-4 p-3 rounded-xl bg-white/10 w-fit border border-white/15">{service.icon}</div>
                 <h3 className="text-lg font-bold text-white group-hover:text-[#C084FC] transition-colors mb-3">
                   {service.title}
                 </h3>
-                <p className="text-slate-300 text-sm leading-relaxed">{service.desc}</p>
+                <p className="text-[#e2e8f0] text-sm leading-relaxed">{service.desc}</p>
               </div>
             </div>
           ))}
@@ -92,11 +92,11 @@ export default function ServicesPage() {
 
       <SectionSpacer />
 
-      <div className="text-center p-10 sm:p-14 rounded-3xl bg-gradient-to-br from-[#0b132b] via-[#080f25] to-[#120b2b] border border-cyan-500/30 shadow-2xl relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,191,255,0.08)_0%,transparent_70%)] pointer-events-none" />
+      <div className="text-center p-10 sm:p-14 rounded-3xl bg-[#0a0f1e] border-2 border-[#00BFFF]/30 shadow-2xl shadow-[#00BFFF]/15 relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,191,255,0.1)_0%,transparent_70%)] pointer-events-none" />
         <div className="relative z-10">
           <h2 className="text-3xl sm:text-4xl font-extrabold mb-4 text-white">Need a service or custom solution?</h2>
-          <p className="text-slate-300 mb-8 max-w-xl mx-auto text-base leading-relaxed">
+          <p className="text-[#e2e8f0] mb-8 max-w-xl mx-auto text-base leading-relaxed">
             Call us on <a href="tel:0113259315" className="text-[#00BFFF] font-bold hover:underline">0113259315</a> or
             email <a href="mailto:vidatechcompany@gmail.com" className="text-[#00BFFF] font-bold hover:underline">vidatechcompany@gmail.com</a>.
           </p>

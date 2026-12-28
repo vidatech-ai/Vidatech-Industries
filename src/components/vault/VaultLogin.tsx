@@ -34,8 +34,8 @@ export function VaultLogin({ onLogin }: VaultLoginProps) {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#030712] px-6 sm:px-8">
-      <div className="w-full max-w-md p-8 sm:p-12 rounded-3xl bg-[#0b132b] border border-cyan-500/30 shadow-2xl">
+    <div className="flex min-h-screen items-center justify-center bg-[#02040a] px-6 sm:px-8">
+      <div className="w-full max-w-md p-8 sm:p-12 rounded-3xl bg-[#101826] border-2 border-[#00BFFF]/40 shadow-2xl shadow-[#00BFFF]/10">
         <div className="flex items-center justify-center mb-8">
           <div className="w-14 h-14 rounded-full bg-[#00BFFF]/15 flex items-center justify-center text-[#00BFFF] shadow-[0_0_20px_rgba(0,191,255,0.3)]">
             <svg className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
@@ -46,13 +46,13 @@ export function VaultLogin({ onLogin }: VaultLoginProps) {
         </div>
 
         <h2 className="text-3xl font-extrabold text-white text-center mb-2 tracking-tight">Vidatech Vault</h2>
-        <p className="text-slate-300 text-sm text-center mb-10">
+        <p className="text-[#e2e8f0] text-sm text-center mb-10">
           Enter your PIN to access your secure file storage.
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div className="flex flex-col gap-2">
-            <label className="text-sm text-slate-300 font-medium">Vault PIN</label>
+            <label className="text-sm text-[#e2e8f0] font-medium">Vault PIN</label>
             <input
               type="password"
               inputMode="numeric"
@@ -61,7 +61,7 @@ export function VaultLogin({ onLogin }: VaultLoginProps) {
               placeholder="Enter PIN"
               disabled={loading}
               autoFocus
-              className="w-full bg-[#020B1D] border border-slate-700 rounded-xl px-5 py-4 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#00BFFF] focus:border-transparent transition-all"
+              className="w-full bg-[#020B1D] border border-[#334155] rounded-xl px-5 py-4 text-white placeholder-[#94a3b8] focus:outline-none focus:ring-2 focus:ring-[#00BFFF] focus:border-transparent transition-all"
             />
           </div>
 

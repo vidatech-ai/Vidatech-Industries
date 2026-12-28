@@ -11,7 +11,7 @@ interface PageWrapperProps {
 
 export function PageWrapper({ children, className, fullWidth = false }: PageWrapperProps) {
   return (
-    <main className={cn("min-h-screen bg-[#030712] text-white pt-24 pb-20", className)}>
+    <main className={cn("min-h-screen bg-[#02040a] text-white pt-24 pb-20", className)}>
       <div className={cn(fullWidth ? "w-full" : "max-w-7xl mx-auto px-6 sm:px-8 lg:px-12")}>
         {children}
       </div>
@@ -27,7 +27,7 @@ export function SectionTitle({
   return (
     <div className="text-center max-w-3xl mx-auto mb-16">
       {label && (
-        <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#00BFFF]/15 border border-[#00BFFF]/40 text-[#00BFFF] text-xs font-bold tracking-wider uppercase mb-4 shadow-[0_0_20px_rgba(0,191,255,0.2)]">
+        <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#00BFFF]/15 border border-[#00BFFF]/50 text-[#00BFFF] text-xs font-bold tracking-wider uppercase mb-4 shadow-[0_0_20px_rgba(0,191,255,0.3)]">
           {label}
         </span>
       )}
@@ -35,7 +35,7 @@ export function SectionTitle({
         {title}
       </h1>
       {desc && (
-        <p className="text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">{desc}</p>
+        <p className="text-lg text-[#e2e8f0] max-w-2xl mx-auto leading-relaxed">{desc}</p>
       )}
     </div>
   );
@@ -55,7 +55,7 @@ export function SectionLink({ children, href, className }: { children: React.Rea
 
 export function FooterLink({ children, href, className }: { children: React.ReactNode; href: string; className?: string }) {
   return (
-    <Link href={href} className={cn("text-slate-400 hover:text-[#00BFFF] transition-colors text-sm font-medium", className)}>
+    <Link href={href} className={cn("text-[#94a3b8] hover:text-[#00BFFF] transition-colors text-sm font-medium", className)}>
       {children}
     </Link>
   );
