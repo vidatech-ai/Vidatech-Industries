@@ -14,16 +14,24 @@
   background-repeat: no-repeat;
 }
 
-/* Hero scroll indicator */
-.scroll-indicator {
+/* Hero left-side overlay */
+.hero-content {
+  position: relative;
+  width: 100%;
+}
+
+.hero-left {
   position: absolute;
-  bottom: 48px;
-  left: 50%;
-  transform: translateX(-50%);
+  top: 50%;
+  left: 6%;
+  transform: translateY(-50%);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 10px;
+  gap: 14px;
+  z-index: 10;
+}
+
+.scroll-indicator {
   color: rgba(0, 217, 255, 0.6);
   font-family: "Space Grotesk", sans-serif;
   font-size: 12px;
@@ -51,26 +59,32 @@
   50% { transform: translateY(8px); }
 }
 
-/* Hero links overlay */
 .hero-links {
-  position: absolute;
-  bottom: 32px;
-  right: 6%;
   display: flex;
-  gap: 14px;
-  z-index: 10;
+  flex-direction: column;
+  gap: 10px;
 }
 
 @media (max-width: 760px) {
-  .hero-links {
+  .hero-left {
     position: static;
-    margin-top: 32px;
+    transform: none;
+    margin-top: 24px;
+    left: auto;
+    top: auto;
+    align-items: center;
+    width: 100%;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .hero-links {
+    flex-direction: row;
     justify-content: center;
     width: 100%;
-    gap: 12px;
   }
   .scroll-indicator {
-    bottom: 24px;
+    animation: none;
+    opacity: 0.5;
   }
 }
 

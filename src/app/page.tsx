@@ -25,13 +25,15 @@ export default function Home() {
     <div className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105 filter brightness-75 contrast-125" style={{ backgroundImage: "url('/nexus-bg.png')" }} />
   </div>
   <div className="hero-content">
-    <div className="scroll-indicator">
-      <span>SCROLL</span>
-      <div className="chevron"><span>&darr;</span></div>
-    </div>
-    <div className="hero-links">
-      <a href="#capabilities" className="btn btn-ghost">Explore Capabilities</a>
-      <a href="#vault" className="btn btn-solid">Enter Secure Vault</a>
+    <div className="hero-left">
+      <div className="scroll-indicator">
+        <span>SCROLL</span>
+        <div className="chevron"><span>&darr;</span></div>
+      </div>
+      <div className="hero-links">
+        <a href="#capabilities" className="btn btn-ghost">Explore Capabilities</a>
+        <a href="#vault" className="btn btn-solid">Enter Secure Vault</a>
+      </div>
     </div>
   </div>
 </header>
