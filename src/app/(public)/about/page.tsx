@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { PageWrapper, SectionTitle, SectionSpacer, SectionLink } from "@/components/layout/PageWrapper";
+import { PageWrapper, SectionTitle, SectionSpacer } from "@/components/layout/PageWrapper";
 import { Footer } from "@/components/layout/Footer";
 
 const CAPABILITIES = [
@@ -88,51 +88,53 @@ export default function AboutPage() {
 
       <SectionSpacer />
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
         {CAPABILITIES.map((item) => (
           <div
             key={item.title}
-            className="p-8 rounded-2xl border border-[#0B1017]/80 bg-[#0B1017]/40 backdrop-blur-sm hover:border-[#00BFFF]/60 transition-all duration-300 group"
+            className="p-8 rounded-2xl bg-[#0b132b] border border-cyan-500/20 hover:border-cyan-400/60 shadow-xl transition-all duration-300 group flex flex-col justify-between"
           >
-            <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-6 bg-[#00BFFF]/10 border border-[#00BFFF]/20 text-[#00BFFF] font-bold text-xl group-hover:bg-[#00BFFF] group-hover:text-[#05070A] transition-all duration-300">
-              {item.icon}
+            <div>
+              <div className="w-12 h-12 rounded-2xl flex items-center justify-center mb-6 bg-cyan-500/15 border border-cyan-400/30 text-[#00BFFF] font-bold text-xl group-hover:bg-[#00BFFF] group-hover:text-[#030712] transition-all duration-300">
+                {item.icon}
+              </div>
+              <h3 className="text-xl font-bold mb-3 text-white group-hover:text-[#38BDF8] transition-colors">{item.title}</h3>
+              <p className="text-slate-300 text-sm leading-relaxed">{item.desc}</p>
             </div>
-            <h3 className="text-xl font-bold mb-4 group-hover:text-[#00BFFF] transition-colors">{item.title}</h3>
-            <p className="text-[#8B96A5] text-sm leading-relaxed">{item.desc}</p>
           </div>
         ))}
       </div>
 
       <SectionSpacer />
 
-      <div className="border-t border-[#0B1017]/40 pt-16 mb-20">
+      <div className="border-t border-slate-800 pt-16 mb-20">
         <SectionTitle label="Our Pillars" title="What We Stand For" />
-        <div className="grid md:grid-cols-4 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {PILARS.map((p) => (
             <div
               key={p.title}
-              className="p-8 rounded-2xl border border-[#0B1017]/80 bg-[#0B1017]/40"
+              className="p-8 rounded-2xl bg-[#0b132b] border border-cyan-500/20 shadow-xl"
             >
-              <h3 className="text-lg font-bold mb-3">{p.title}</h3>
-              <p className="text-[#8B96A5] text-sm leading-relaxed">{p.desc}</p>
+              <h3 className="text-lg font-bold mb-3 text-white">{p.title}</h3>
+              <p className="text-slate-300 text-sm leading-relaxed">{p.desc}</p>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="border-t border-[#0B1017]/40 pt-16">
+      <div className="border-t border-slate-800 pt-16">
         <SectionTitle label="Contact Us" title="Get in Touch" />
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid sm:grid-cols-3 gap-8 max-w-4xl mx-auto">
           {CONTACTS.map((c) => (
-            <div key={c.label} className="flex items-start gap-4">
-              <span className="mt-1 w-8 h-8 rounded-full bg-[#00BFFF]/10 flex items-center justify-center text-[#00BFFF] text-xs flex-shrink-0">
+            <div key={c.label} className="p-6 rounded-2xl bg-[#0b132b] border border-cyan-500/20 flex items-start gap-4">
+              <span className="mt-1 w-10 h-10 rounded-xl bg-cyan-500/15 flex items-center justify-center text-[#00BFFF] text-base flex-shrink-0">
                 {c.icon}
               </span>
               <div>
-                <p className="font-semibold text-white">{c.label}</p>
+                <p className="font-bold text-white mb-1">{c.label}</p>
                 <a
                   href={c.href}
-                  className="text-[#00BFFF] hover:text-[#4fc3ff] hover:underline text-sm transition-colors"
+                  className="text-[#00BFFF] hover:text-[#38BDF8] hover:underline text-sm font-medium transition-colors break-all"
                 >
                   {c.value}
                 </a>

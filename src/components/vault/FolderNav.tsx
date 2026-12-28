@@ -31,7 +31,7 @@ export function FolderNav({ folders, onCreate, onRemove, onSelect }: FolderNavPr
     <div className="flex flex-wrap items-center gap-2">
       <button
         onClick={() => onSelect(null)}
-        className="px-3 py-1.5 rounded-lg bg-[#0B1017] border border-[#0B1017]/60 text-sm text-[#8B96A5] hover:text-white transition-colors"
+        className="px-4 py-2 rounded-xl bg-[#0b132b] border border-cyan-500/20 text-sm text-slate-300 hover:text-white hover:border-[#00BFFF] transition-all"
       >
         🏠 All Files
       </button>
@@ -40,13 +40,13 @@ export function FolderNav({ folders, onCreate, onRemove, onSelect }: FolderNavPr
         <div key={folder._id} className="flex items-center gap-1">
           <button
             onClick={() => onSelect(folder._id)}
-            className="px-3 py-1.5 rounded-lg bg-[#0B1017] border border-[#00BFFF]/40 text-sm text-[#00BFFF] hover:bg-[#00BFFF]/10 transition-colors"
+            className="px-4 py-2 rounded-xl bg-[#0b132b] border border-[#00BFFF]/30 text-sm text-[#00BFFF] hover:bg-[#00BFFF]/10 hover:border-[#00BFFF]/60 transition-all"
           >
             📁 {folder.name}
           </button>
           <button
             onClick={() => onRemove({ folderId: folder._id })}
-            className="text-xs text-red-400 hover:text-red-300 px-1"
+            className="text-xs text-red-400 hover:text-red-300 px-2 py-1"
             title={`Delete ${folder.name}`}
           >
             ✕
@@ -60,12 +60,12 @@ export function FolderNav({ folders, onCreate, onRemove, onSelect }: FolderNavPr
           onChange={(e) => setName(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && handleCreate()}
           placeholder="New folder name"
-          className="bg-[#020B1D] border border-[#0B1017] rounded-lg px-3 py-1.5 text-sm text-white placeholder-[#4B5563] focus:outline-none focus:border-[#00BFFF]/60"
+          className="bg-[#020B1D] border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#00BFFF]/60"
         />
         <button
           onClick={handleCreate}
           disabled={loading || !name.trim()}
-          className="px-3 py-1.5 rounded-lg bg-[#00BFFF] text-[#05070A] text-sm font-semibold hover:bg-[#33ccff] disabled:opacity-40 transition-colors"
+          className="px-4 py-2.5 rounded-xl bg-[#00BFFF] text-[#030712] text-sm font-bold hover:bg-[#38BDF8] disabled:opacity-40 transition-colors"
         >
           {loading ? "…" : "+ Folder"}
         </button>
