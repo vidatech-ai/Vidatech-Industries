@@ -14,6 +14,66 @@
   background-repeat: no-repeat;
 }
 
+/* Hero scroll indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: rgba(0, 217, 255, 0.6);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  animation: scrollFade 2.5s ease-in-out infinite;
+}
+
+.scroll-indicator .chevron span {
+  color: #00d9ff;
+  font-size: 24px;
+  line-height: 1;
+  display: block;
+  animation: scrollBounce 2s ease-in-out infinite;
+}
+
+@keyframes scrollFade {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.9; }
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+/* Hero links overlay */
+.hero-links {
+  position: absolute;
+  bottom: 32px;
+  right: 6%;
+  display: flex;
+  gap: 14px;
+  z-index: 10;
+}
+
+@media (max-width: 760px) {
+  .hero-links {
+    position: static;
+    margin-top: 32px;
+    justify-content: center;
+    width: 100%;
+    gap: 12px;
+  }
+  .scroll-indicator {
+    bottom: 24px;
+  }
+}
+
 :root {
   --bg-primary: #02050e;
   --bg-panel: rgba(8, 15, 30, 0.7);

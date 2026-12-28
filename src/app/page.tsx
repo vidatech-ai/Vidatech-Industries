@@ -25,51 +25,13 @@ export default function Home() {
     <div className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105 filter brightness-75 contrast-125" style={{ backgroundImage: "url('/nexus-bg.png')" }} />
   </div>
   <div className="hero-content">
-    <div className="badge"><i></i> Vidatech Global Network Nexus &bull; Active</div>
-
-    <h1>
-      ENGINEERING THE
-      <span className="grad">DIGITAL FUTURE</span>
-    </h1>
-
-    <p className="lead">
-      Welcome to <strong>Vidatech Industries</strong>. We build impenetrable software
-      infrastructure, enterprise-grade cloud systems and elite autonomous digital
-      solutions for Kenya and the world.
-    </p>
-
-    <div className="actions">
-      <a href="#vault" className="btn btn-solid">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="20" height="20"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        Enter Secure Vault
-      </a>
-      <a href="#capabilities" className="btn btn-ghost">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="20" height="20"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg>
-        Explore Architecture
-      </a>
+    <div className="scroll-indicator">
+      <span>SCROLL</span>
+      <div className="chevron"><span>&darr;</span></div>
     </div>
-
-    <div className="metrics">
-      <div className="metric">
-        <b>100%</b>
-        <h4>Core Security</h4>
-        <p>Encrypted &amp; Isolated</p>
-      </div>
-      <div className="metric">
-        <b>99.9%</b>
-        <h4>Network Uptime</h4>
-        <p>Autonomous Watchdog</p>
-      </div>
-      <div className="metric">
-        <b>Modular</b>
-        <h4>Architecture</h4>
-        <p>Next.js &amp; TypeScript</p>
-      </div>
-      <div className="metric">
-        <b>24/7</b>
-        <h4>Global Reach</h4>
-        <p>Active Operations</p>
-      </div>
+    <div className="hero-links">
+      <a href="#capabilities" className="btn btn-ghost">Explore Capabilities</a>
+      <a href="#vault" className="btn btn-solid">Enter Secure Vault</a>
     </div>
   </div>
 </header>
