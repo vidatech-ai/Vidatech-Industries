@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
+import { PageWrapper, SectionTitle } from "@/components/layout/PageWrapper";
 import { VaultLogin } from "@/components/vault/VaultLogin";
 import { FolderNav } from "@/components/vault/FolderNav";
 import { SearchBar } from "@/components/vault/SearchBar";
@@ -90,9 +91,9 @@ export default function VaultPage() {
   return (
     <div className="min-h-screen bg-[#05070A] text-white">
       <nav className="sticky top-0 z-50 w-full bg-[#020b1d]/95 backdrop-blur-md border-b border-cyan-500/20">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#00BFFF] animate-pulse" />
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 h-16 flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-3">
+            <span className="w-3 h-3 rounded-full bg-[#00BFFF] animate-pulse" />
             <span className="text-[#00BFFF] font-bold tracking-wider uppercase text-sm">vidatech vault</span>
           </Link>
 
@@ -108,8 +109,8 @@ export default function VaultPage() {
         </div>
       </nav>
 
-      <div className="max-w-6xl mx-auto px-6 py-8">
-        <div className="flex items-center gap-2 mb-6 text-sm text-[#8B96A5]">
+      <div className="max-w-6xl mx-auto px-6 sm:px-8 py-10">
+        <div className="flex items-center gap-3 mb-8 text-sm text-[#8B96A5]">
           <Link href="/vault" className="hover:text-[#00BFFF] transition-colors">Vault</Link>
           {selectedFolder && (
             <>
@@ -119,7 +120,7 @@ export default function VaultPage() {
           )}
         </div>
 
-        <div className="mb-8">
+        <div className="mb-10">
           <FolderNav
             folders={folders}
             onCreate={handleCreateFolder}
@@ -128,15 +129,16 @@ export default function VaultPage() {
           />
         </div>
 
-        <div className="grid md:grid-cols-2 gap-4 mb-8">
-          <label className="bg-[#0B1017] border border-[#00BFFF]/30 rounded-xl p-5 flex flex-col items-center justify-center gap-2 cursor-pointer hover:bg-[#00BFFF]/10 transition-colors">
-            <div className="text-2xl text-[#00BFFF]">📤</div>
+        <div className="grid md:grid-cols-2 gap-6 mb-10">
+          <label className="bg-[#0B1017] border border-[#00BFFF]/30 rounded-2xl p-8 flex flex-col items-center justify-center gap-3 cursor-pointer hover:bg-[#00BFFF]/10 transition-colors group">
+            <div className="text-3xl text-[#00BFFF] group-hover:scale-110 transition-transform duration-300">📤</div>
             <p className="text-sm font-semibold text-white">
-              {uploading ? "Uploading…" : "Click to Upload File"}
+              {uploading ? "Uploading…" : "Upload File"}
             </p>
             <input type="file" className="hidden" onChange={handleUpload} disabled={uploading} />
           </label>
-          <div className="bg-[#0B1017] border border-[#00BFFF]/30 rounded-xl p-5 flex flex-col items-center justify-center gap-2">
+          <div className="bg-[#0B1017] border border-[#00BFFF]/30 rounded-2xl p-8 flex flex-col items-center justify-center gap-3">
+            <div className="text-3xl text-[#7C3AED]">📁</div>
             <p className="text-sm text-[#8B96A5]">
               {files.length} file{files.length === 1 ? "" : "s"} in this folder
             </p>
@@ -144,17 +146,17 @@ export default function VaultPage() {
         </div>
 
         {filteredFiles.length === 0 && (
-          <div className="flex flex-col items-center justify-center py-20 text-center">
-            <div className="text-6xl mb-4 opacity-20">📂</div>
-            <h3 className="text-xl font-bold text-white mb-2">No files here yet</h3>
+          <div className="flex flex-col items-center justify-center py-24 text-center">
+            <div className="text-6xl mb-6 opacity-20">📂</div>
+            <h3 className="text-2xl font-bold text-white mb-3">No files here yet</h3>
             <p className="text-[#8B96A5] text-sm max-w-xs">
-              Upload your first file to save it securely in your Vidatech Vault.
+              Upload your first file to save it securely in your Vidatech Vault and access it from any device.
             </p>
           </div>
         )}
 
         {filteredFiles.length > 0 && (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {filteredFiles.map((file) => (
               <FileCard
                 key={file._id}

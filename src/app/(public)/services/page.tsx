@@ -1,5 +1,7 @@
+"use client";
+
 import Link from "next/link";
-import { PageWrapper } from "@/components/layout/PageWrapper";
+import { PageWrapper, SectionTitle, SectionSpacer } from "@/components/layout/PageWrapper";
 import { Footer } from "@/components/layout/Footer";
 
 const ONLINE_SERVICES = [
@@ -32,77 +34,70 @@ const TECH_SERVICES = [
 
 export default function ServicesPage() {
   return (
-    <PageWrapper className="bg-[#05070A] text-white">
-      <section className="py-24 px-6">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-20">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00BFFF]/10 border border-[#00BFFF]/30 text-[#00BFFF] text-xs font-bold tracking-wider uppercase mb-4">
-              Our Services
-            </span>
-            <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight mb-6 text-transparent bg-clip-text bg-gradient-to-r from-[#00BFFF] to-[#7C3AED]">
-              Everything Digital, Handled
-            </h1>
-            <p className="text-lg text-[#8B96A5] max-w-2xl mx-auto leading-relaxed">
-              From government and education online services to custom software, AI integration, account recovery,
-              and personal cloud storage — Vidatech Industries has you covered.
-            </p>
-          </div>
+    <PageWrapper>
+      <SectionTitle
+        label="Our Services"
+        title="Everything Digital, Handled"
+        desc="From government and education online services to custom software, AI integration, account recovery, and personal cloud storage — Vidatech Industries has you covered."
+      />
 
-          {/* Online Government Services */}
-          <div className="mb-20">
-            <h2 className="text-2xl font-bold mb-8 flex items-center gap-2">
-              <span className="w-1 h-6 bg-[#00BFFF] rounded-full" />
-              Online Government & Education Services
-            </h2>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {ONLINE_SERVICES.map((service) => (
-                <div
-                  key={service.name}
-                  className="p-5 rounded-xl border border-[#0B1017]/80 bg-[#0B1017]/50 hover:border-[#00BFFF]/50 transition-colors"
-                >
-                  <h3 className="font-bold text-[#00BFFF] mb-2">{service.name}</h3>
-                  <p className="text-[#8B96A5] text-sm leading-relaxed">{service.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+      <SectionSpacer />
 
-          {/* Tech Services */}
-          <div className="mb-20">
-            <h2 className="text-2xl font-bold mb-8 flex items-center gap-2">
-              <span className="w-1 h-6 bg-[#7C3AED] rounded-full" />
-              Software, Programming & AI Services
-            </h2>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {TECH_SERVICES.map((service) => (
-                <div
-                  key={service.title}
-                  className="p-5 rounded-xl border border-[#0B1017]/80 bg-[#0B1017]/50 hover:border-[#7C3AED]/50 transition-colors group"
-                >
-                  <div className="text-2xl mb-2">{service.icon}</div>
-                  <h3 className="font-bold text-white group-hover:text-[#7C3AED] transition-colors mb-2">{service.title}</h3>
-                  <p className="text-[#8B96A5] text-sm leading-relaxed">{service.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* CTA */}
-          <div className="text-center p-10 rounded-2xl border border-[#00BFFF]/20 bg-gradient-to-r from-[#00BFFF]/5 via-transparent to-[#7C3AED]/5">
-            <h2 className="text-2xl font-bold mb-4">Need a service or custom solution?</h2>
-            <p className="text-[#8B96A5] mb-6 max-w-lg mx-auto">
-              Call us on <a href="tel:0113259315" className="text-[#00BFFF] font-semibold hover:underline">0113259315</a> or
-              email <a href="mailto:vidatechcompany@gmail.com" className="text-[#00BFFF] font-semibold hover:underline">vidatechcompany@gmail.com</a>.
-            </p>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#00BFFF] text-[#05070A] font-bold hover:bg-[#33ccff] transition-colors"
+      <div className="mb-20">
+        <h2 className="text-3xl font-bold mb-8 flex items-center gap-2">
+          <span className="w-1 h-6 bg-[#00BFFF] rounded-full" />
+          Online Government & Education Services
+        </h2>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {ONLINE_SERVICES.map((service) => (
+            <div
+              key={service.name}
+              className="p-6 rounded-2xl border border-[#0B1017]/80 bg-[#0B1017]/40 hover:border-[#00BFFF]/60 transition-all duration-300 group"
             >
-              Contact Us →
-            </Link>
-          </div>
+              <h3 className="font-bold text-[#00BFFF] mb-3">{service.name}</h3>
+              <p className="text-[#8B96A5] text-sm leading-relaxed">{service.desc}</p>
+            </div>
+          ))}
         </div>
-      </section>
+      </div>
+
+      <SectionSpacer />
+
+      <div className="mb-20">
+        <h2 className="text-3xl font-bold mb-8 flex items-center gap-2">
+          <span className="w-1 h-6 bg-[#7C3AED] rounded-full" />
+          Software, Programming & AI Services
+        </h2>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {TECH_SERVICES.map((service) => (
+            <div
+              key={service.title}
+              className="p-6 rounded-2xl border border-[#0B1017]/80 bg-[#0B1017]/40 hover:border-[#7C3AED]/60 transition-all duration-300 group"
+            >
+              <div className="text-3xl mb-4">{service.icon}</div>
+              <h3 className="font-bold text-white group-hover:text-[#7C3AED] transition-colors mb-3">{service.title}</h3>
+              <p className="text-[#8B96A5] text-sm leading-relaxed">{service.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <SectionSpacer />
+
+      <div className="text-center p-12 rounded-2xl border border-[#00BFFF]/20 bg-gradient-to-r from-[#00BFFF]/5 via-transparent to-[#7C3AED]/5">
+        <h2 className="text-3xl font-bold mb-4">Need a service or custom solution?</h2>
+        <p className="text-[#8B96A5] mb-8 max-w-lg mx-auto leading-relaxed">
+          Call us on <a href="tel:0113259315" className="text-[#00BFFF] font-semibold hover:underline">0113259315</a> or
+          email <a href="mailto:vidatechcompany@gmail.com" className="text-[#00BFFF] font-semibold hover:underline">vidatechcompany@gmail.com</a>.
+        </p>
+        <Link
+          href="/contact"
+          className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-[#00BFFF] text-[#05070A] font-bold hover:bg-[#4fc3ff] transition-colors"
+        >
+          Contact Us →
+        </Link>
+      </div>
+
       <Footer />
     </PageWrapper>
   );
