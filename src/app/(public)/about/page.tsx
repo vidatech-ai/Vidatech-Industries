@@ -67,6 +67,41 @@ export default function AboutPage() {
             ))}
           </div>
 
+          <div className="border-t border-[#0B1017]/40 pt-16 mb-16">
+            <h2 className="text-2xl font-bold mb-8 flex items-center gap-2">
+              <span className="w-1 h-6 bg-[#00BFFF] rounded-full" />
+              Our Pillars
+            </h2>
+            <div className="grid md:grid-cols-4 gap-6">
+              {[
+                {
+                  title: "Practical First",
+                  desc: "Every course and service is built around real projects, real problems, and real outcomes.",
+                },
+                {
+                  title: "Accessible Tech",
+                  desc: "Technology should be understandable and useful for everyone — from students to business owners.",
+                },
+                {
+                  title: "Real Opportunities",
+                  desc: "Our training prepares you for employment, freelancing, entrepreneurship, or building your own technology.",
+                },
+                {
+                  title: "Digital Empowerment",
+                  desc: "Building a community of digitally empowered people who can learn, create, and generate opportunities.",
+                },
+              ].map((p) => (
+                <div
+                  key={p.title}
+                  className="p-6 rounded-2xl border border-[#0B1017]/80 bg-[#0B1017]/50"
+                >
+                  <h3 className="text-lg font-bold mb-3">{p.title}</h3>
+                  <p className="text-[#8B96A5] text-sm leading-relaxed">{p.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
           <div className="border-t border-[#0B1017]/40 pt-16">
             <h2 className="text-2xl font-bold mb-8 flex items-center gap-2">
               <span className="w-1 h-6 bg-[#00BFFF] rounded-full" />
